@@ -1,6 +1,6 @@
-# MERN Task Manager
+# MERN Task Manager (TaskFlow)
 
-A simple to-do application built using the **MERN stack**—MongoDB, Express.js, React, and Node.js. Learn full-stack development with basic functionality to **Add**, **View**, **Update**, and **Delete** tasks.
+A full-stack task management application originally built with the MERN stack and migrated to **NestJS, Prisma, PostgreSQL, React (Vite), and Tailwind CSS**. Features a Kanban board with drag-and-drop, task filtering, tags, and a TaskInsights dashboard.
 
 ## 🔗 Live Demo
 
@@ -11,9 +11,9 @@ A simple to-do application built using the **MERN stack**—MongoDB, Express.js,
 
 ## 📂 What’s Inside?
 
--   **Backend** (`backend/`): REST API using Node.js, Express.js, and MongoDB to manage tasks.
--   **Frontend** (`frontend/`): React app (via Vite) that lets you interact with tasks in a modern UI.
--   **Tailwind CSS** already integrated for quick and clean styling.
+-   **Backend** (`backend/`): REST API built with **NestJS**, **Prisma**, and **PostgreSQL** (`/api/tasks`, `/api/tags`).
+-   **Frontend** (`frontend/`): **React** app (via Vite) with a Kanban board, native drag-and-drop, tag management, and TaskInsights dashboard.
+-   **Tailwind CSS** integrated for clean, responsive styling.
 
 ---
 
@@ -35,21 +35,22 @@ npm install
 
 ```
 
-1. Create a `.env` file in the `backend/` folder and add your MongoDB connection string:
+1. Create a `.env` file in the `backend/` folder and add your PostgreSQL connection string:
 ```env
-MONGO_URI=your_mongodb_connection_string
-
+PORT=5000
+DATABASE_URL="postgresql://username:password@localhost:5432/taskmanager?schema=public"
 ```
 
 
-2. Start the backend server:
+2. Generate the Prisma client, run database migrations, and start the backend server:
 ```bash
-node server.js
-
+npm run prisma:generate
+npm run prisma:migrate
+npm run start:dev
 ```
 
 
-*It should run on `http://localhost:5000`.*
+*It should run on `http://localhost:5000/api`.*
 
 ### 3. Setup the Frontend (User interface)
 
@@ -87,12 +88,12 @@ Deploy your app for free using Render. You will create two separate services: on
 * **Name:** `mern-task-backend`
 * **Root Directory:** `backend`
 * **Environment:** Node
-* **Build Command:** `npm install`
-* **Start Command:** `node server.js`
+* **Build Command:** `npm install && npm run prisma:generate && npm run build`
+* **Start Command:** `npm run prisma:deploy && npm run start:prod`
 
 
 5. Scroll down to **Environment Variables** and add:
-* `MONGO_URI`: Your MongoDB connection string.
+* `DATABASE_URL`: Your PostgreSQL connection string (append `?sslmode=require` if using an external Render Postgres URL).
 * `PORT`: `10000` (Render's default port).
 
 
@@ -219,6 +220,13 @@ app.use(cors({
 
 
 * **Windows Users:** If you see line-ending warnings from Git (`LF will be replaced by CRLF`), that’s normal and safe to ignore.
+
+---
+
+## 🤝 Contributors
+
+- **Lovnish Verma** ([@lovnishverma](https://github.com/lovnishverma)) — Project Creator & Maintainer
+- **Vedant Kumar** ([@vedant48](https://github.com/vedant48)) — TaskFlow Migration (NestJS, Prisma, PostgreSQL, Kanban board, Tags, and TaskInsights)
 
 ---
 
